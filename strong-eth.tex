@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{23,50,73}
+\definecolor{link}{RGB}{0,94,106}
+\usepackage[colorlinks,allcolors=link,pdftitle={Strong ETH in a fixed translation-invariant Floquet rule},pdfauthor={Local research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{Strong ETH in a fixed Floquet rule}}
+\rhead{\small\textcolor{ink}{PC-5219 \enspace / \enspace Research draft}}
+\cfoot{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ETH}{\mathcal E}
+\begin{document}
+\thispagestyle{plain}
+\noindent\textcolor{link}{\small\bfseries PC-5219 \quad MATHEMATICAL PHYSICS \quad 20 DECEMBER 2026}
+\par\vspace{3mm}
+\noindent{\huge\bfseries\textcolor{ink}{Strong eigenstate thermalization in a fixed translation-invariant Floquet rule}\par}
+\vspace{2mm}
+\noindent\textit{Research manuscript for independent review. No Lean verification is claimed.}
+\vspace{2mm}
+
+\begin{abstract}
+A nearest-neighbor circuit on five-state sites satisfies a uniform eigenstate matrix-element bound on periodic rings of length $3^a7^b$, including the powers of three. Successive admissible lengths have ratio tending to one. The entire Hilbert space is tested, including arbitrary eigenvectors in degenerate eigenspaces. The support may be disconnected and may change with size. A finite argument gives logarithmic decay and a uniform temporal fluctuation estimate. A second, six-state rule works for every number of cells in exponentially large sectors specified by two additive charges and momentum. Finally, any fixed-range translation-invariant Clifford rule fails the full-space test on infinitely many sizes, including in even local dimension. The unrestricted full-space problem over every sufficiently large cell count remains open here.
+\end{abstract}
+
+\section{Three size and symmetry statements}
+
+Let $U$ be unitary, $\mathcal S$ a nonzero invariant subspace and $\Pi$ its projection. Write $\tau_{\mathcal S}(O)=\tr(\Pi O)/\dim\mathcal S$. For operators supported on at most $k$ sites define
+\begin{equation}
+ \ETH_k(U,\mathcal S)=
+ \sup_{\psi,\chi,O}\left|
+ \langle\chi|O|\psi\rangle-\tau_{\mathcal S}(O)\langle\chi|\psi\rangle\right| .
+ \label{defeth}
+\end{equation}
+The vectors are normalized eigenvectors in $\mathcal S$ and $\|O\|\le1$. Neither Hermiticity nor connected support is required. Equal eigenvalues and arbitrary vectors within a degenerate eigenspace are included. The diagonal case $\chi=\psi$ gives the strong eigenstate thermalization hypothesis (ETH) at infinite temperature. Set
+\[
+ \gamma=-\tfrac12\log_2\!\left(\frac{1+\cos(2\pi/5)}{2}\right)>0 .
+\]
+
+\begin{theorem}[Full space on a growing sequence]\label{main}
+The fixed five-state circuit in Section~\ref{circuit} on $N\in\mathcal L=\{3^a7^b:a,b\in\Z,\ a\ge1,\ b\ge0\}$ satisfies
+\[
+ \ETH_k(U,(\C^5)^{\otimes N})
+       =O_k\!\left( (\log N)^{-\gamma/2}\right)
+\]
+for every fixed $k$. The circuit has a three-site gate schedule, bounded depth and range one. The completed period commutes with one-site translations. The ratio of consecutive members of $\mathcal L$ tends to one.
+\end{theorem}
+
+\begin{theorem}[Every cell count in specified sectors]\label{every}
+There is a six-state rule with a fixed four-site unit cell and finite depth and range, defined for all $N=4m$, $m\ge1$. Fix total occupation to the largest $M\in\mathcal L$ below $N$, the number of occupied intervals to one and any one-site momentum $\ell$. The joint sector $\mathcal S_{N,\ell}$ has dimension $5^M$ with $M>N/3$ and $M/N\to1$. Uniformly in the momentum,
+\[
+ \ETH_k(V,\mathcal S_{N,\ell})=O_k\!\left((\log N)^{-\gamma/2}\right).
+\]
+The two additive charges are sums of one-site and nearest-neighbor projections. The active Hilbert space has no further sector restriction.
+\end{theorem}
+
+\begin{theorem}[Full-space obstruction at infinitely many sizes]\label{obstruct}
+Fix $q\ge2$. A translation-invariant family of Clifford periods on $q$-state sites with bounded propagation range, in any fixed spatial dimension and with any fixed unit cell, fails full-space strong ETH on all sufficiently large cell side lengths divisible by $2q$. The witnesses use at most $2q$ sites.
+\end{theorem}
+
+The two positive results address different readings of the research question. The first uses a growing subsequence without any symmetry restriction. The second covers every cell count with a symmetry resolution. The stronger formal benchmark asks for the simultaneous full-space and all-sufficiently-large-size properties for a single fixed rule. Neither positive theorem establishes it. The negative theorem concerns the generalized Pauli Clifford class specified in Section~\ref{obstruction}. It does not rule out non-Clifford solutions.
+
+Tsuji~\cite{tsuji} obtains much faster full-space estimates for Singer-cycle circuits using size-dependent data and asks about uniform translation invariance in Section~VI. Zhang~\cite{zhang,review} gives a translation-invariant sector construction with conserved tape data, including high-entropy sectors, and exhibits exceptional states outside the sectors. Our main construction uses an explicit five-state phase gate, with no tape or projection on the sizes in Theorem~\ref{main}. We do not claim a random-matrix rate. The second construction supplies an all-size extension at a cost in symmetry resolution and entropy density.
+
+\section{Circuit and reduction to commutators}\label{circuit}
+
+Write $\omega=\exp(2\pi i/5)$ and index the local basis by $\F_5$. Let $X|b\rangle=|b+1\rangle$ and $Z|b\rangle=\omega^b|b\rangle$. With indices on the ring set
+\[
+ H|b\rangle=5^{-1/2}\sum_c\omega^{bc}|c\rangle,\qquad
+ D|\mathbf b\rangle=\omega^{\sum_j b_j b_{j+1}-(1/2)\sum_j b_j^2}|\mathbf b\rangle,
+ \qquad U=D^\dagger H^{\otimes N}.
+\]
+Exponents are in $\F_5$. Fourier orthogonality and the diagonal phases give unitarity. All entries of the gates are algebraic. The inverse bond phases are scheduled by the three residues of the left endpoint modulo three. Each layer uses distinct residues in its gate and has disjoint translates. All diagonal factors commute, so their order does not break one-site symmetry.
+
+Represent a product of Weyl operators by $v=(x,y)^{\mathsf T}$ over $R_N=\F_5[z,z^{-1}]/(z^N-1)$ where $x_j,y_j$ are the powers of $X_j,Z_j$. The involution $*$ sends $z$ to $z^{-1}$. Write $\ct$ for the coefficient of the identity in the cyclic ring. The form
+\[
+ [v,w]=\ct(x^* w_2-y^* w_1)
+\]
+gives the commutation phase $\omega^{-[v,w]}$. Conjugation $W\mapsto UWU^\dagger$ acts on columns by
+\[
+ M=\begin{pmatrix}0&-1\\1&t\end{pmatrix},\qquad t=z+z^{-1}-1 .
+\]
+In fact $H$ sends $X$ to $Z$ and $Z$ to $X^{-1}$, and $D^\dagger$ subtracts $t$ times the first exponent from the second, up to scalar phases. Thus $M$ preserves the alternating form.
+
+Let $S_0(T)=0$, $S_1(T)=1$ and $S_{j+1}(T)=T S_j(T)-S_{j-1}(T)$ for all integers $j$. Since $M^j=S_j(t)M-S_{j-1}(t)I$, symmetry under $*$ gives
+\begin{equation}
+ [v,M^j v]=\ct(h S_j(t)),\qquad
+ h=x^*x+y^*y+\tfrac{t}{2}(x^*y+y^*x).
+ \label{h}
+\end{equation}
+The identity term disappears since $S_{j-1}(t)$ is invariant under $*$. For a column on at most $k$ sites, $h$ has at most $8k^2$ nonzero cyclic coefficients.
+
+\begin{prop}[Prescribing symplectic products]\label{prescribe}
+Let $N\in\mathcal L$, $k\ge1$, $D_*\ge2$ and put
+\[
+ d=4(D_*-1),\quad E=4\binom{D_*}2,\quad B=126\cdot 2^{2d},
+ \qquad H_*=(2dB)^{2d}.
+\]
+Suppose
+\begin{equation}
+ N>[3(k+1)]^{k+1},\qquad N/(8k^2)-4>E^2(2H_*+1)^2 H_* .
+ \label{conditions}
+\end{equation}
+For every nonzero $v$ supported on at most $k$ sites, each alternating $D_*\times D_*$ matrix over $\F_5$ occurs as $([M^{5n_i}v,M^{5n_j}v])_{ij}$ for some nonnegative integers $n_i$. One can take $n_i<\sum_{j=0}^d(2N)^j$.
+\end{prop}
+
+We first derive the ETH assertion from Proposition~\ref{prescribe}. Sections~\ref{lift}--\ref{frequency} prove the proposition. The key is that products of suitably chosen mode eigenvalues have unique short representations, even though the mode group itself is cyclic.
+
+\subsection{A norm bound from ordered commutation phases}
+
+Suppose $D_*$ is a power of two and unitaries $W_i$ satisfy $W_i W_j=q_0 W_j W_i$ for $i<j$, where $q_0=\omega^2$. For a unit vector $\psi$ and consecutive block $I$ set
+\[
+ A_I=|I|^{-1}\sum_{i\in I}W_i\psi,\qquad
+ B_I=|I|^{-1}\sum_{i\in I}W_i^\dagger\psi,\qquad
+ r_I=\|A_I\|^2+\|B_I\|^2 .
+\]
+For successive equal blocks $I,J$, write $u=\langle A_I|A_J\rangle$ and $v'=\langle B_I|B_J\rangle$. The commutation phases give $u=q_0^{-1}\overline{v'}$. Thus, with $c=\cos(2\pi/5)$,
+\[
+ \operatorname{Re}(u+v')\le 2c|u|
+    \le \tfrac12 c (r_I+r_J),\qquad
+ r_{I\cup J}\le \tfrac14(1+c)(r_I+r_J).
+\]
+The second bound on the real part uses $|u|=|v'|$ and Cauchy--Schwarz on each. Starting at $r_I=2$ on singletons and iterating proves
+\begin{equation}
+             \left\| D_*^{-1}\sum_i W_i\right\|
+                         \le \sqrt2 D_*^{-\gamma}.
+ \label{average}
+\end{equation}
+Multiplication of the $W_i$ by arbitrary separate scalar phases leaves the bound unchanged.
+
+For a nonidentity Weyl $W$, apply Proposition~\ref{prescribe} to its time translates $W_i=U^{5n_i} W U^{-5n_i}$ and prescribe the above phases. On any two eigenvectors of $U$ the matrix elements of these translates all have the same modulus. Align their phases and apply \eqref{average}. The result is a bound $\sqrt2D_*^{-\gamma}$ for the modulus of every such element of $W$. Weyl products on $j\le k$ sites are orthonormal for normalized Hilbert--Schmidt inner product. For a norm-one operator the squared sum of coefficients is at most one, so their absolute sum is at most $5^j$. Subtracting the identity coefficient gives
+\[
+         \ETH_k(U,(\C^5)^{\otimes N})\le \sqrt2\,5^k D_*^{-\gamma}.
+\]
+Since $\log(E^2(2H_*+1)^2H_*)=O(D_*^2)$, powers of two comparable to a sufficiently small constant times $\sqrt{\log N}$ satisfy \eqref{conditions} for all sufficiently large $N$ at fixed $k$. This proves Theorem~\ref{main} subject to the proposition.
+
+\section{A finite lift of sparse cyclic relations}\label{lift}
+
+For $s$ marked cyclic exponents let $\rho:\Z^s\to\Z/N$ send the basis to those marks. Given $B_0\ge1$, form the subgroup $L$ generated by vectors in $\ker\rho$ of sup norm at most $B_0$. First take $\Z^s/L$, then factor out the kernel of its induced map on the torsion subgroup. Denote the resulting group by $G$ and the map $G\to\Z/N$ again by $\rho$. The group $G$ splits as $T\oplus\Z^a$, where the finite group $T$ embeds into $\Z/N$ and is cyclic of order dividing $N$. The second quotient leaves the free projection unchanged. Every relation of sup norm at most $B_0$ among the original marks already vanishes in $G$.
+
+\begin{lemma}[Minor bound]\label{minor}
+If one or two selected marks are linearly dependent in the free projection over $\mathbb Q$, then they obey a nonzero integral relation modulo $N$ with coefficients bounded by $(sB_0)^s$.
+\end{lemma}
+\begin{proof}
+There is a nonzero vector supported on the selected coordinates in the rational row span of the generating rows of $L$. Choose a basis of this span among those rows. Upon restriction to the remaining columns its rank drops, say to $j$. Choose $j$ restricted independent rows with a nonsingular $j$-column minor and express one additional restricted row as their combination. Clear the determinant via Cramer's rule. Applying the same subtraction to the full rows gives a nonzero integral vector supported as desired, since the full rows were independent. Its entries are signed minors of order $j+1$, bounded by $(j+1)!B_0^{j+1}$. This includes $j=0$.
+\end{proof}
+
+We will also need to lift evaluation at a primitive $N$th root $w$ in $\overline{\F}_5$. Represent $(u,a')\in T\oplus\Z^a$ by the formal Laurent monomial $w^{\rho(u)}Z^{a'}$, using $a$ independent variables. Distinct elements of $G$ give distinct monomials, including their scalar factors.
+
+\begin{lemma}[Evaluation lift]\label{evaluation}
+Let $P$ be a Laurent polynomial over $\F_5$ in the $s$ marks with monomial exponents of sup norm at most $B_0/126$. If $P$ vanishes when the marks are evaluated at the corresponding powers of $w$, it vanishes identically upon substitution of their formal monomials.
+\end{lemma}
+\begin{proof}
+Set $g=\gcd(N,63)$ and $h_0=N/g$. The degree of $w$ over $\F_{5^6}$ is exactly $h_0$. Indeed $5^6-1=15624$ has $3$-adic valuation two and $7$-adic valuation one. For either odd prime $p$, if $p$ divides $x-1$, the binomial expansion gives $\nu_p(x^s-1)=\nu_p(x-1)+\nu_p(s)$, first for $s=p$ and $s$ prime to $p$, and then by iteration. The order of $5^6$ modulo $N$ is therefore $3^{\max(0,a-2)}7^{\max(0,b-1)}=h_0$ for $N=3^a7^b$. The degree follows by the Frobenius orbit formula. Also $w^{h_0}$ belongs to $\F_{5^6}$, as it has order $g$ dividing $5^6-1$. By linear independence of $1,w,\ldots,w^{h_0-1}$ over this field, terms of the evaluated polynomial in each exponent class modulo $h_0$ sum to zero separately.
+
+Two terms in the same class have the same free part in $G$, since $g$ times their exponent difference lies in $\ker\rho$ with sup norm at most $2g B_0/126\le B_0$. Hence one may group whole classes by free part. For each fixed free part remove its common nonzero cyclic factor. The remaining evaluated torsion factors sum to zero, exactly the formal coefficient of that free part.
+\end{proof}
+
+We record two further facts about this family of ring sizes. First, the character values of any cyclic group of order $3^u7^v$ are simultaneously inverted by a power of the Frobenius in characteristic five. Indeed the orders of $5$ modulo $3^u$ and $7^v$ for positive exponents are respectively $2\cdot3^{u-1}$ and $6\cdot7^{v-1}$. This follows by the same valuation computation using $5^2-1=24$ and $5^6-1$, and the orders $2,6$ modulo $3,7$. Take the least common multiple of the half-orders for the nontrivial factors. It is an odd multiple of each half-order, so raising $5$ to it gives $-1$ modulo both prime powers present. Here the unique element of order two modulo an odd prime power is $-1$, by factoring $x^2-1$.
+
+Second, the ratio of successive members of $\mathcal L$ tends to one. The fractional parts of $b\log_3 7$, $b\ge0$, form a dense set on the circle since $\log_3 7$ is irrational. Indeed the pigeonhole principle gives a positive multiple within any chosen positive distance of an integer, and repeated steps by this nonzero displacement in either direction cover the circle to that accuracy. For each $\epsilon>0$ take a finite initial set with all cyclic gaps below $\epsilon$. For every sufficiently large real $x$, choose from this set $b$ and adjust by an integer $a\ge1$ so that $0<x-(a+b\log_3 7)<\epsilon$. Apply this to $x=\log_3 N'$ with $N'$ any large size. Some member of $\mathcal L$ is strictly below $N'$ and larger than $3^{-\epsilon}N'$.
+\section{No sparse column has zero autocorrelation}\label{sparse}
+
+Assume the first size inequality in \eqref{conditions}. Use as marks the at most $k$ occupied sites and one additional mark for the spatial step $1$, with $B_0=3$. By Lemma~\ref{minor} the step has nonzero free projection, as no nonzero integer of absolute value less than $N$ annihilates it modulo $N$. In \eqref{h} every difference of two monomial exponents has sup norm at most three in these marks. If $h=0$ in the cyclic group algebra, the same identity would hold in $\F_5[G]$ by lifting each coincident pair of exponents. The two columns $x,y$ cannot both vanish there, since mapping back recovers the original column.
+
+Choose a character of $T$ over $\overline{\F}_5$ that keeps at least one of $x,y$ nonzero. This is possible by Fourier inversion on $T$ coefficient by coefficient. Specialize the torsion by this character. By Section~\ref{lift} a single Frobenius power on the coefficient field generated by the character values inverts all of them. Thus $*$ descends to an involution of the rational function field acting by this automorphism on constants and inversion on the free variables.
+
+An integral basis change puts the step monomial in the form $M_0=\xi Z_1^e$ with $e>0$ and $\xi$ of order dividing a product of powers of $3$ and $7$. Now $t=M_0+M_0^{-1}-1$ and $y\ne0$, since otherwise $x^*x=0$ forces $x=0$. Completing the square in $h=0$ yields
+\begin{equation}
+ (2x/y+t)^*(2x/y+t)=\Delta(M_0),\qquad
+ \Delta(M)=(M+M^{-1}-1)^2-4
+          =\frac{(M+1)^2(M^2+M+1)}{M^2}.
+ \label{disc}
+\end{equation}
+Choose a root of unity $\eta$ of order dividing a product of powers of $3$ and $7$ so that $\xi\eta^e$ is a primitive cube root. This is possible since raising to any positive integral power is surjective on the union of all groups of roots of orders $3^u7^v$. Extend the coefficient field if necessary and use the same Frobenius construction on the larger group. It still inverts all the original character values.
+
+The valuation at $Z_1-\eta$ is invariant under $*$, since $Z_1^{-1}-\eta^{-1}$ is a unit times $Z_1-\eta$. The left side of \eqref{disc} therefore has even valuation. The right side has valuation $5^{\nu_5(e)}$, which is odd. Indeed the cube root is a simple zero in the monomial variable, different from $-1$, and substitution of $Z_1^e$ adds precisely the indicated inseparable multiplicity. This contradiction proves $h\ne0$.
+
+\section{Short products of mode eigenvalues}\label{products}
+
+At exponent $j$ call either root of the following quadratic a mode root:
+\begin{equation}
+             L^2-(w^j+w^{-j}-1)L+1=0 .
+ \label{quadratic}
+\end{equation}
+The two roots are reciprocal and nonzero. In this section $d,B,H_*$ are as in Proposition~\ref{prescribe}.
+
+\begin{lemma}[Unique short representation]\label{unique}
+Suppose $d$ target exponents are chosen so that no one or two of them obey any nonzero relation modulo $N$ with coefficients of absolute value at most $H_*$. Choose one mode root at each target. Their product cannot be written as a product of fewer than $d$ mode roots. A representation of length $d$ must give the same list of root values up to permutation, even allowing repeated exponents among the proposed rivals. Each matched exponent agrees up to sign.
+\end{lemma}
+
+\begin{proof}
+Let $q'\le d$ be the number of rivals. Use the lift with $B_0=B$ on the $s=d+q'$ marks. By Lemma~\ref{minor} each target free direction is nonzero and no two are parallel. Write the corresponding formal monomials as $A_i$ for targets and $B_j'$ for rivals.
+
+\paragraph{Eliminating branch choices.}
+Multiply the expression
+\[
+                       \prod_i L_i-\prod_j J_j
+\]
+over all choices of one root for every quadratic, using $L_i$ for target roots and $J_j$ for rival roots. This is a symmetric expression in the two roots of each quadratic separately. Since each pair has product one, the resulting polynomial is a polynomial in the traces of \eqref{quadratic}, of degree at most $2^{d+q'}$ in each trace. For example a symmetric Laurent sum $l^j+l^{-j}$ is a polynomial of degree $j$ in $l+l^{-1}$. Hence after substituting the traces its monomial exponents have sup norm at most $2^{2d}=B/126$ in the marked variables. The proposed cyclic equality makes this polynomial vanish at the powers of $w$. Lemma~\ref{evaluation} gives a formal equality of products for \emph{some} root choices over a splitting field of $K=\overline{\F}_5(Z_1,\dots,Z_a)$. We recover actual branch choices below.
+
+\paragraph{Separating directions.}
+For every nonconstant monomial $M=cZ^v$, $\Delta(M)$ has a Laurent prime of odd multiplicity. After a change to coordinates $M=cZ_1^e$ take a prime where $M$ becomes a primitive cube root, as in \eqref{disc}. No monomial with exponent vector nonparallel to $v$ has discriminant divisible by that prime, since restricting $Z_1$ leaves that monomial nonconstant. Constant monomials already have roots in the constant field. They introduce no quadratic extensions even if their discriminant is zero.
+
+Fix such a prime for $A_i$. Its valuation modulo two is a linear functional on the square classes of the nonzero discriminants. In the field obtained by adjoining their square roots this functional acts by an automorphism changing the signs of exactly the square roots of odd valuation. To see this, take a basis for the square classes they span. Its square roots allow independent sign choices by induction. If a new basis element became a square in the preceding extension, its square root would lie in a simultaneous eigenspace of all preceding sign changes. Those eigenspaces are one-dimensional over $K$, spanned by the square-root monomials. This contradicts independence. The signs on the basis determine the indicated signs on all products.
+
+The automorphism inverts the root at $A_i$, fixes those at other targets, and can invert rival roots only in a direction parallel to $A_i$. Since inversion changes the nonconstant root, a rival in this direction is necessary. This holds for every target and there are at most $d$ rivals. Thus there is exactly one rival per direction and its root must be inverted as well. Dividing the product equality by its image shows $L_i^2=J_j^2$ for each matched pair. The possibility $J_j=-L_i$ would imply
+\[
+        B_j'+(B_j')^{-1}-1=-(A_i+A_i^{-1}-1),
+\]
+which is impossible by the constant terms in characteristic five. Therefore the traces agree and $B_j'$ equals $A_i$ or $A_i^{-1}$. The torsion embedding is injective, so this gives cyclic matching of all exponents up to sign.
+
+\paragraph{Recovering actual roots.}
+After matching exponents, any discrepancy between the cyclic root lists would give $\prod_{i\in I} L_i^2=1$ on a nonempty subset of targets where the choices were inverted. Eliminate the roots again by multiplying over branch choices. The degree bound in each mark is now $2\cdot2^{|I|}\le2^{2d}$, so the same lift gives such an identity for some formal choices. Flipping one direction while fixing all others would force $L_i^4=1$, impossible for a nonconstant trace. This proves the lemma.
+\end{proof}
+
+\section{A nonzero Fourier coefficient}\label{frequency}
+
+\begin{proof}[Proof of Proposition~\ref{prescribe}]
+By Section~\ref{sparse}, $h\ne0$. At least $N/(8k^2)$ exponents $a$ satisfy $h(w^a)\ne0$. Indeed the span of cyclic translates of $h$ has dimension equal to the number of such exponents, by diagonalization of convolution on the cyclic group in characteristic five. A basis of translates must cover all coordinates in its combined support, since the full set of translates does. Each basis member has support size at most $8k^2$.
+
+Let $b(n)=[v,M^{5n}v]$. At $u=w^a$ of nonzero discriminant choose one mode root $L_a$. By \eqref{h} and the recurrence for $S_j$,
+\begin{equation}
+ b(n)=\frac1N\sum_{a:\ \Delta(w^a)\ne0}
+          h(w^a)\frac{L_a^{5n}-L_a^{-5n}}{L_a-L_a^{-1}} .
+ \label{series}
+\end{equation}
+Indeed cyclic averaging extracts the constant coefficient since $5\nmid N$. At a repeated root the recurrence gives $S_j=j L^{j-1}$, zero for $j=5n$ also at negative multiples. At most four exponents are removed. The two contributions of $a$ and $-a$ coincide because $h=h^*$. Their multiplicity is one or two, invertible modulo five. Thus each remaining unordered pair with nonzero $h(w^a)$ gives two frequencies $L_a^5,L_a^{-5}$ with nonzero coefficients. Distinct pairs cannot give a common frequency, by injectivity of fifth powering and recovery of $w^a+w^{-a}$ from the root.
+
+Choose $E$ exponents independently and uniformly from this available set, of size $G_0\ge N/(8k^2)-4$ before identifying signs. For a given pair of positions and coefficients bounded by $H_*$, not both zero, the chance of their relation is at most $H_*/G_0$. Fix one position and solve the linear congruence in the position with nonzero coefficient. A union bound using \eqref{conditions} gives a list with no such relation. This also excludes one-coordinate relations and coincidences up to sign.
+
+For each edge $i<j$ of the complete graph on $D_*$ vertices, assign four of these exponents, disjointly over all edges. Choose one root for each. For arbitrary $c_{ij}\in\F_5$, form the function
+\[
+ \mathcal P(n_1,\ldots,n_{D_*})=
+        \prod_{i<j}\left(1-[b(n_i-n_j)-c_{ij}]^4\right).
+\]
+It is the indicator of the prescribed equalities in $\F_5$. Expand in characters using \eqref{series}. On each edge take the leading term and use each of the four assigned frequencies once. The resulting character has at each vertex the fifth power of a product of $d$ mode roots, using the reciprocal at the terminal endpoint of a directed edge.
+
+Any term yielding the same character has the same vertex products by injectivity of fifth powering. Lemma~\ref{unique} forces all degrees to be maximal and every vertex list of directed roots to match. The two incident lists at the ends of a given edge have exactly its four labels in common up to inversion, since all chosen labels are distinct up to inversion. Direction is fixed by either endpoint. Thus the only multiplicity is permutation of the four selected factors on each edge. The coefficient is the product of their nonzero coefficients times $(-4!)^{\binom{D_*}2}$, nonzero modulo five.
+
+There are at most $L=\sum_{j=0}^d(2N)^j$ possible frequencies per time variable, because \eqref{series} contains at most $2N$ frequencies with inverses included. Evaluation on $0,\dots,L-1$ is injective on their span by the Vandermonde determinant. The tensor product of these evaluations is injective as well. Hence the indicator takes value one at some tuple with all $0\le n_i<L$. Finally $[M^{5n_i}v,M^{5n_j}v]=b(n_j-n_i)$ by symplectic invariance. Adjusting the signs of the prescribed $c_{ij}$ gives any alternating matrix. This proves the proposition and Theorem~\ref{main}.
+\end{proof}
+
+\section{A circuit for every number of cells}\label{all}
+
+\begin{proof}[Proof of Theorem~\ref{every}]
+Take $N=4m$ sites and let $M$ be the largest member of $\mathcal L$ below $N$. Then $M>N/3$ by considering just powers of three, and $M/N\to1$ by the spacing result in Section~\ref{lift}. The rule below is independent of $M$. Only the charge eigenvalues refer to it.
+
+Use a six-state site decomposed as $\C|\varnothing\rangle\oplus\C^5$, with occupation projector $Q$ on the latter summand. Apply $H$ followed by the inverse on-site quadratic phase from Section~\ref{circuit} on the occupied levels, with identity on the vacancy. Apply a diagonal gate to each ordered triple $(j,j+1,j+2)$ of consecutive sites. For the occupation strings shown below, multiply by the inverse bond phase $\omega^{-bc}$ between the indicated sites with occupied labels $b,c$. For all other strings the phase is one.
+\[
+\begin{array}{c|ccc}
+ \text{occupation string}&111&011&110\\ \hline
+ \text{bond}&(j,j+2)&(j+1,j+2)&(j,j+1)
+\end{array}
+\]
+Schedule the triple gates by the left endpoint's residue modulo four. Each layer has disjoint supports and uses distinct residues within a gate, including at $m=1$. The diagonal gates commute, so the completed period $V$ commutes with one-site translation $T$.
+
+The site occupations $Q_j$ commute with $V$. Consider only two translation-invariant additive charges and a momentum,
+\[
+   \sum_j Q_j=M,\qquad
+   \sum_j Q_j(1-Q_{j+1})=1,\qquad
+   T=e^{2\pi i\ell/N},\quad 0\le\ell<N .
+\]
+Since $0<M<N$, the first two conditions select exactly the $N$ translates of one interval of $M$ occupied sites. On the interval $0,\ldots,M-1$ the bonds join every pair at distance two along the interval, together with the pairs $(0,1)$ and $(M-2,M-1)$. This remains true with only one vacancy. The bonds form a single cycle, traversed by listing the even sites in increasing order and the odd sites in decreasing order. For $M=3$ they give a triangle.
+
+Write $I$ for the isometry placing the $M$ active qudits on this interval in cycle order and filling all other sites with vacancies. Then $V I=I U_M$, where $U_M$ is the rule of Theorem~\ref{main}. The different translates $T^s I$ have orthogonal ranges by the distinct occupation strings. The isometry
+\[
+          I_\ell=N^{-1/2}\sum_{s=0}^{N-1}e^{-2\pi i\ell s/N} T^s I
+\]
+has as its range exactly the joint sector $\mathcal S_{N,\ell}$ by Fourier inversion on these translates. It satisfies $V I_\ell= I_\ell U_M$. In particular $\dim\mathcal S_{N,\ell}=5^M$ and the active spectrum has no additional restriction.
+
+For a norm-one $O$ supported in a set $S$ of at most $k$ sites, split
+\[
+      I_\ell^\dagger O I_\ell
+             =N^{-1}\sum_{s=0}^{N-1} I^\dagger T^{-s} O T^s I + R_\ell .
+\]
+Each displayed summand before the factor $1/N$ has norm at most one and acts on at most $k$ active sites. A frozen vacancy contributes an ordinary matrix element. The cross terms in $R_\ell$ need a separate estimate. Write $a_s$ for the last occupied site in translate $s$. No other translate has occupation $10$ on $(a_s,a_s+1)$. Hence a nonzero cross term between translates $s\ne t$ requires $S$ to meet both $\{a_s,a_s+1\}$ and $\{a_t,a_t+1\}$. Otherwise there is a site outside $S$ with orthogonal occupation labels. There are at most $2k$ candidates for each endpoint. Thus $\|R_\ell\|\le4k^2/N$.
+
+The normalized sector trace is the normalized trace after compression by $I_\ell$. Apply Theorem~\ref{main} to each summand and use linearity of the centered matrix element in \eqref{defeth}. The contribution from $R_\ell$, including its normalized trace, is bounded by $8k^2/N$. This proves
+\[
+  \ETH_k(V,\mathcal S_{N,\ell})
+       \le \ETH_k(U_M,(\C^5)^{\otimes M})+8k^2/N
+\]
+uniformly over the momenta.
+\end{proof}
+
+The all-size construction has simple nonthermal eigenvectors elsewhere, including the all-vacancy state. The two charge values select an atypical sector with entropy per physical site tending to $\log5$, below the unrestricted $\log6$. The full rule acts on all states. It uses no size-dependent gate data or information about the eigenvectors.
+
+\section{Why Clifford gates cannot meet the all-size full-space test}\label{obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{obstruct}]
+Let the spatial dimension and unit cell be fixed. A Clifford period here normalizes the products of the generalized shift and phase operators on $q$ levels, up to scalars. Write $W(v)=X^x Z^z$ in sitewise product notation, with exponents modulo $q$. The product law has scalar $\exp(2\pi i\, z\cdot x'/q)$, and every $W(v)$ has order dividing $2q$. These statements hold for composite and even $q$. In particular if $U W(v) U^\dagger=\zeta W(v')$, then $\zeta^{2q}=1$. The map of exponents under conjugation is an invertible additive map by the projective product law and uniqueness of the exponents modulo scalars.
+
+Put $r=2q$ and take a periodic lattice with side length $m$ in unit cells divisible by $r$. Let $T$ shift in the first direction by $m/r$ cells. Let $C$ be the subgroup of exponent columns invariant under this shift. It consists of $r$ repetitions of one strip. The projective product scalar is one on $C$, since every dot product repeats $r$ times. Thus the operators $W(v)$ on $C$ give an ordinary representation of the additive group. The exponent map induced by $U$ preserves $C$ by translation symmetry.
+
+It also acts on these operators without scalar phases for sufficiently large $m$. A generating set for $C$ consists of all $r$ repetitions of single-site shifts and phases in the base strip. In each generator the images of the $r$ copies under conjugation have disjoint supports by bounded propagation range and have identical scalar phases by translation symmetry. The product contributes no reordering factor from overlapping supports, and each repeated scalar has $r$th power one. Multiplication on $C$ then proves the assertion for every element.
+
+Consequently
+\[
+                   P=|C|^{-1}\sum_{v\in C}W(v)
+\]
+is an orthogonal projection commuting with $U$. All $W(v)$ in the sum act as identity on its range. For $V$ total physical sites its rank is $q^V/|C|=q^{V(1-2/r)}$, since all nonidentity Weyls have zero trace. Choose any generator obtained by repeating a single shift. The Hermitian part of this operator has norm one, trace zero and support $r$. Every eigenvector of the restricted unitary gives expectation one. Thus unrestricted ETH fails along this sequence.
+\end{proof}
+
+This obstruction uses disconnected support. For a prime odd dimension the repetition count can also be taken equal to the prime, since the generalized shifts and phases and their products then have order dividing that prime. In particular the five-state rule of Theorem~\ref{main} fails full-space ETH on large rings whose lengths are multiples of fifteen.
+
+\section{Temporal fluctuations on the full-space sequence}
+
+As a further consequence, no nondegeneracy assumption on gaps is needed to control temporal fluctuations for arbitrary initial density matrices. Use the rule of Theorem~\ref{main}, set $\rho_t=U^t\rho U^{-t}$, and let $S$ have at most $k$ sites. For any power of two $D_*\ge2$ satisfying \eqref{conditions}, put $L=\sum_{j=0}^{4(D_*-1)}(2N)^j$. Then for every integer $t_0$ and $T\ge1$,
+\begin{equation}
+ \frac1T\sum_{t=t_0}^{t_0+T-1}
+    \left\|\tr_{S^c}\rho_t-5^{-|S|}I_S\right\|_1^2
+ \le (25^k-1)\left(\sqrt2 D_*^{-\gamma}+\frac{5L}{T}\right).
+ \label{dynamics}
+\end{equation}
+Indeed for a nonidentity Weyl $W$ on $S$ prescribe phase $\omega$ for its translates $W_i$ by Proposition~\ref{prescribe}. The doubled translates $A_i=W_i\otimes W_i^\dagger$ have phase $\omega^2$, since taking adjoints of both unitaries preserves their ordered commutation phase. Estimate \eqref{average} therefore bounds the norm of their average. Its expectation in $\rho_t\otimes\rho_t$ is the average of the nonnegative quantities $|\tr(\rho_{t-5n_i}W)|^2$. Averaging over a window and undoing each shift costs at most $5L/T$, since each summand lies in $[0,1]$. The squared trace norm on $S$ is bounded by $5^{|S|}$ times the squared Hilbert--Schmidt norm. Weyl Parseval identifies the latter product with the sum of $|\tr(\rho_t W)|^2$ over the nonidentity Weyls supported in $S$. This gives \eqref{dynamics}.
+
+For every fixed tolerance one may first choose $D_*$ and then take all sufficiently large $N$ with windows of polynomial length in $N$. The exponent depends on the tolerance. Taking the long-time average first gives a bound tending to zero with $N$ on the specified sequence. The support $S$ is held fixed during each time average but may vary with $N$.
+
+\section*{Verification and limitations}
+
+The proofs are finite mathematical arguments. The accompanying elementary scripts test the gate conjugation, finite commutator data, folded cycle gates and the repeated-operator obstruction in small examples. They do not certify the asymptotic claims. No gated benchmark files are distributed. A full-space result for every sufficiently large cell count, a proof in the formal checker, and exponentially small eigenstate deviations are outside the results established here.
+
+\begin{thebibliography}{9}
+\bibitem{tsuji} N. Tsuji, \emph{Strong eigenstate thermalization in Singer-cycle Clifford circuits},
+\href{https://arxiv.org/abs/2611.22391}{arXiv:2611.22391}, especially Section VI.
+\bibitem{zhang} Z. Zhang, \emph{Strong ETH in symmetry sectors of a fixed periodic circuit},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/949}{Physics Commons contribution 949},
+\href{https://github.com/ZZongzheng0918/pc-5219-floquet-eth/tree/c4fbed3585bb65b869b10fb038330cfb2b3fe1b6}{archived revision c4fbed3}, Sections 5--8.
+\bibitem{review} Physics Commons, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1820}{review 1820} of contribution 949, December 2026.
+\end{thebibliography}
+\end{document}

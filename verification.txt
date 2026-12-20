@@ -1,0 +1,26 @@
+arithmetic checks of extension degree and simultaneous inversion 140
+folded exact edge lists and boundary checks 1248 translated intervals
+q 2 repetitions 4 exact conjugation samples 50
+q 3 repetitions 6 exact conjugation samples 50
+q 4 repetitions 8 exact conjugation samples 50
+q 5 repetitions 10 exact conjugation samples 50
+q 6 repetitions 12 exact conjugation samples 50
+q 8 repetitions 16 exact conjugation samples 50
+q 9 repetitions 18 exact conjugation samples 50
+N=3 exact gate conjugation for all six generators, 93750 entries
+N 3 one/two-site columns (normalized) 294 h zero 2 b zero up to N+1 12 min h weight 0
+h zero example {0: (1, 1), 1: (4, 4)}
+b zero example {0: (0, 1), 1: (0, 4)}
+N 9 one/two-site columns (normalized) 1158 h zero 0 b zero up to N+1 0 min h weight 1
+N 21 one/two-site columns (normalized) 2886 h zero 0 b zero up to N+1 0 min h weight 1
+N 27 one/two-site columns (normalized) 3750 h zero 0 b zero up to N+1 0 min h weight 1
+N 63 one/two-site columns (normalized) 8934 h zero 0 b zero up to N+1 0 min h weight 1
+N 81 one/two-site columns (normalized) 11526 h zero 0 b zero up to N+1 0 min h weight 1
+N 63 example {0: (1, 0)} triangle patterns 125 /125 ring times /5 [0, 3, 11, 14, 25]
+N 63 example {0: (0, 1), 21: (0, 4)} triangle patterns 125 /125 ring times /5 [0, 1, 44, 156, 415]
+N 63 example {0: (1, 1), 21: (1, 1), 42: (1, 1)} triangle patterns 125 /125 ring times /5 [0, 7, 19, 154]
+γ/2 0.15287904318469134
+N 81 example {0: (1, 0)} triangle patterns 125 /125 ring times /5 [0, 3, 11, 54, 437]
+N 81 example {0: (0, 1), 27: (0, 4)} triangle patterns 125 /125 ring times /5 [0, 1, 50, 145]
+N 81 example {0: (1, 1), 27: (1, 1), 54: (1, 1)} triangle patterns 125 /125 ring times /5 [0, 7, 71, 162]
+γ/2 0.15287904318469134
