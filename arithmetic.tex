@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{23,50,73}
+\definecolor{link}{RGB}{0,94,106}
+\usepackage[colorlinks,allcolors=link,pdftitle={Arithmetic sizes for strong ETH in Clifford circuits},pdfauthor={Local research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{Arithmetic sizes for strong ETH}}
+\rhead{\small\textcolor{ink}{PC-5219 \enspace / \enspace Research draft}}
+\cfoot{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ETH}{\mathcal E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+\thispagestyle{plain}
+\noindent\textcolor{link}{\small\bfseries PC-5219 \quad MATHEMATICAL PHYSICS \quad 20 DECEMBER 2026}
+\par\vspace{3mm}
+\noindent{\huge\bfseries\textcolor{ink}{Arithmetic sizes for strong ETH in translation-invariant Clifford circuits}\par}
+\vspace{2mm}
+\noindent\textit{Research addendum to the five-state construction. Independent review requested.}
+
+\begin{abstract}
+For any fixed local dimension, a set of side lengths supporting full-space strong eigenstate thermalization in translation-invariant Clifford systems has natural density zero. No range bound is needed. For the specific five-state circuit of the companion manuscript, we characterize all successful sequences with a fixed finite set of prime factors. A second argument extends the positive result to much larger sets. For any function $f(X)\to\infty$, a sequence can contain at least a constant times $X/(f(X)\log\log X)$ admissible lengths up to $X$ for every sufficiently large $X$. All statements use arbitrary bounded-cardinality supports, including disconnected ones. They leave the unrestricted all-size problem for complex non-Clifford gates open.
+\end{abstract}
+
+\section{Statements and scope}
+
+On a periodic lattice let $\tau$ denote full normalized trace. The full-space condition along a set of side lengths $\mathcal A$ is
+\[
+ \sup_{\substack{\psi\ \text{normalized eigenvector}\\
+                  \|O\|\le1,\ |\mathrm{supp}(O)|\le k}}
+        |\langle\psi|O|\psi\rangle-\tau(O)|\ \longrightarrow\ 0
+   \qquad(m\to\infty,\ m\in\mathcal A)
+\]
+for each fixed $k$. The support may vary with $m$. We allow arbitrary eigenvectors even in degenerate eigenspaces. A Clifford unitary normalizes, up to phase, products of the cyclic generalized shifts and phases on the $q$-level sites. Translations refer to the fixed unit cell.
+
+\begin{theorem}[Zero density]\label{zero}
+Fix $q\ge2$, the spatial dimension and the unit cell. Suppose a translation-invariant Clifford unitary is given for each periodic cell side length $m\in\mathcal A$. If the full-space condition holds, then $\mathcal A$ has natural density zero. The gates and range may vary arbitrarily with $m$. If $q$ has a square prime factor, then no unbounded such $\mathcal A$ exists.
+\end{theorem}
+
+The positive examples below refer to one specific period $U_N=D^\dagger H^{\otimes N}$ on $N=3m$ five-level sites. Write $\omega=\exp(2\pi i/5)$ and use arithmetic in $\F_5$. Then
+\[
+ H|b\rangle=5^{-1/2}\sum_c\omega^{bc}|c\rangle,\qquad
+ D|\mathbf b\rangle=\omega^{\sum_j b_j b_{j+1}-(1/2)\sum_j b_j^2}|\mathbf b\rangle .
+\]
+Its fixed three-site schedule is described in the companion manuscript~\cite{main}. The completed period commutes with translation by one physical site. Thus negative tests can use divisors of $N$ itself. Counts in terms of $N$ and $m=N/3$ differ only by constant rescaling.
+
+Call a prime $\ell$ \emph{admissible} if it is odd, differs from $5$, and the multiplicative order of $5$ modulo $\ell$ has $2$-adic valuation exactly one. This includes $3$ and $7$. Denote by $b(N)$ the smallest inadmissible prime factor of $N$, with $b(N)=\infty$ if none is present. For $N$ odd, coprime to five and divisible by three define
+\[
+    K=\ord_{\rad(N)}5,\qquad g=\gcd(N,5^K-1),\qquad L=N/g,
+\]
+where $\rad(N)$ is the product of the distinct primes dividing $N$.
+
+\begin{theorem}[Classification and sufficient condition]\label{class}
+For the five-state rule a necessary condition along any unbounded sequence of ring lengths $N=3m$ is $b(N)\to\infty$. This condition together with $L\to\infty$ is sufficient. The resulting uniform centered matrix-element bound, including off-diagonal elements as in~\cite{main}, is $O_k((\log L)^{-\gamma/2})$ with
+\[
+    \gamma=-\tfrac12\log_2((1+\cos(2\pi/5))/2).
+\]
+If the lengths have prime factors from a fixed finite set, the necessary and sufficient condition is that eventually every prime factor is admissible. On such a successful sequence the matrix-element estimate is $O_k((\log N)^{-\gamma/2})$.
+\end{theorem}
+
+\begin{theorem}[Many successful lengths]\label{many}
+For each positive function $f(X)\to\infty$ there is a single set of lengths $\mathcal A$ satisfying the full-space condition for this five-state rule with
+\[
+           |\mathcal A\cap[1,X]|
+                  \ \gg\ \frac{X}{f(X)\log\log X}
+\]
+for every sufficiently large $X$. The set depends on $f$. The gates are unchanged.
+\end{theorem}
+
+Theorem~\ref{zero} uses finite stabilizer subspaces. For background on periodic Clifford cellular automata see Schlingemann, Vogts and Werner~\cite{svw}. Infinite-volume thermalization from specified classes of initial states, as studied by Kapustin and Radamovich~\cite{kr}, has different quantifiers. The positive proofs here extend the finite mode method of~\cite{main}. The main new algebraic step is to retain the entire mode value in the scalar coefficient while testing short additive relations in a smaller cyclic group.
+
+\section{Cyclic obstructions independent of propagation range}
+
+\begin{lemma}\label{obst}
+Fix a prime $p\mid q$. If $d>1$ is prime to $p$ and
+\begin{equation}
+                         -1\notin\langle p\rangle\pmod d ,
+ \label{noinv}
+\end{equation}
+then every size divisible by $d$ has a traceless Hermitian test of norm one on at most $d$ sites with expectation one in a Floquet eigenstate. Every $m>p$ divisible by $p$ also has such a test on at most $2p$ sites.
+\end{lemma}
+
+\begin{proof}
+Write $W(v)=X^x Z^z$ sitewise, $v=(x,z)$ with entries in $\Z/q$. The scalar in $W(v)W(v')$ relative to $W(v+v')$ is $\exp(2\pi i\,z\cdot x'/q)$. Conjugation by the period sends exponents by an invertible additive map $M$ commuting with translations. Let $B$ consist of columns killed by $p$, identified with vectors over $\F_p$ via multiplication by $q/p$. Then $M$ restricts to an $\F_p$-linear map on $B$.
+
+Suppose $C\subseteq B$ is an $M$- and translation-invariant subspace on which every product scalar equals one. The Weyls are then an ordinary representation of $C$, so the scalar $\chi(v)$ in
+\[
+               U W(v) U^\dagger=\chi(v) W(Mv)
+\]
+is an additive character on $C$. It is translation invariant. On any nonzero $M$-stable subspace $C_0\subseteq C$ where $\chi=1$,
+\[
+                    P=|C_0|^{-1}\sum_{v\in C_0}W(v)
+\]
+is a nonzero orthogonal projection commuting with $U$. Nonvanishing follows by trace, since only the identity has nonzero trace. Every nonzero column in $C_0$ provides the claimed test by taking the Hermitian part, using an eigenvector of $U$ in the range of $P$.
+
+For \eqref{noinv} let $T$ translate by $m/d$ cells in one direction. Its site orbits have length $d$. In $R=\F_p[t]/(t^d-1)$ choose the idempotent $e$ taking value one on the Frobenius orbit of a primitive $d$th root and zero at all other $d$th roots. This exists by interpolation, since $p\nmid d$, and it has coefficients in $\F_p$ by Frobenius invariance of the interpolation data. Inversion takes that orbit to a disjoint one by \eqref{noinv}. Therefore
+\[
+        e(t^{-1})e(t)=0,\qquad (1+t+\cdots+t^{d-1})e(t)=0.
+\]
+Take $C=e(T)B$. It is stable, and nonzero because $T$ has a regular cyclic orbit. Since $T^{\mathsf T}=T^{-1}$, dot products between any two component vectors in this image vanish over $\F_p$. This suffices for the product scalar to equal one after the embedding by $q/p$. The second identity gives $\chi(v)^d=1$ by translation invariance. Since $\chi(v)^p=1$, we have $\chi=1$ on $C$. Applying $e(T)$ to a single coordinate gives a nonzero column on at most $d$ sites.
+
+If $p\mid m$, take $T$ of order $p$ instead and $C=(1+T+\cdots+T^{p-1})B$. Product scalars vanish in the exponent because dot products repeat $p$ times. Let $S$ translate by one cell in the same direction. Then $C_0=(1-S)C$ is stable and $\chi=1$ on it. When $m>p$ the difference of the repeated single-coordinate vector and its one-cell translate has disjoint nonempty sets of $p$ sites, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zero}]
+When $p^2\mid q$, one can use $C=B$ directly because $q\mid(q/p)^2$. The same argument with $C_0=(1-S)B$ gives a two-site witness whenever $m\ge2$.
+
+For general $q$ choose any prime $p\mid q$. Every prime $\ell\equiv-1\bmod 4p$ satisfies \eqref{noinv} with $d=\ell$. Indeed $\ell\equiv3\bmod4$ and $p$ is a quadratic residue modulo $\ell$. For odd $p$ this follows by quadratic reciprocity since $\ell\equiv-1\bmod p$. For $p=2$ use $\ell\equiv7\bmod8$. The order of $p$ divides $(\ell-1)/2$, which is odd. The reciprocal sum over this prime progression diverges by the classical Dirichlet theorem in its reciprocal-sum form~\cite{dir}.
+
+By Lemma~\ref{obst}, only finitely many multiples of any one of these primes can belong to $\mathcal A$. For any finite list of such primes the upper asymptotic density of $\mathcal A$ is therefore at most the product of their $1-1/\ell$ by the Chinese remainder theorem. These products tend to zero.
+\end{proof}
+
+\section{Additional obstructions for the five-state rule}
+
+Suppose one fixed inadmissible prime occurs along infinitely many sizes. For prime $5$ apply Lemma~\ref{obst} with $p=5$. For any other odd inadmissible prime $\ell$, if the order of $5$ modulo $\ell$ is odd, use $d=\ell$. If that order is divisible by four, then any exponent sending $5$ to $-1$ modulo $\ell$ must be even. Such an exponent is odd modulo the requirement at $3$, so take $d=3\ell$. This uses the one-site translation invariance of the completed period.
+
+For lengths divisible by four use $d=4$. It remains to handle $N\equiv2\bmod4$. Work in $\F_5[z,z^{-1}]/(z^N-1)$ with star sending $z$ to $z^{-1}$. Put
+\[
+   e=1-z^{N/2},\quad a=(N/2+1)/2,\quad v=z^a-z^{-a},
+   \qquad x=e(-1-v),\quad y=e .
+\]
+The column $(x,y)$ is nonzero and uses at most six physical sites. With $t=z+z^{-1}-1$ one has $e z^{2a}=-ez$ and $e z^{-2a}=-ez^{-1}$. Consequently
+\[
+       h=x^*x+y^*y+\tfrac t2(x^*y+y^*x)
+         =e^2(2-v^2-t)=0 ,
+\]
+since $e(v^2+t)=-3e=2e$ in characteristic five. By the symplectic autocorrelation identity in Section 2 of~\cite{main}, the entire time orbit of this column is pairwise symplectically orthogonal. Its linear span is thus isotropic and invariant.
+
+To see the absence of a phase obstruction use centered Weyls $\omega^{x\cdot y/2}X^x Z^y$. Their product scalar is one on isotropic subspaces. The Fourier transform and the diagonal quadratic gate in this rule conjugate these centered Weyls with no scalar. For the Fourier transform the images are $(-y,x)$ and reordering contributes $-x\cdot y$ to the exponent. For the inverse quadratic phase the difference of the quadratic forms contributes $-x\cdot t x/2$ to the scalar and $-t x$ to the phase column. Both give exactly the prescribed center. Averaging the centered Weyls over the invariant span therefore produces a nonzero invariant projection as above. This proves failure on the remaining even lengths. By taking a finite pigeonhole argument over bounded inadmissible primes we obtain the necessity of $b(N)\to\infty$.
+
+\section{A smaller cyclic projection for the mode argument}
+
+\begin{proof}[Proof of the sufficiency in Theorem~\ref{class}]
+Fix the support bound $k$. We give the changes to the notation and proof of Proposition 4 in~\cite{main}. In its first size inequality keep $N$. In the second replace $N$ by $L$, and take $B=2\cdot2^{2d}$ instead of $126\cdot2^{2d}$. As in that proposition let $d=4(D_*-1)$, $E=4\binom{D_*}2$, and $H_*=(2dB)^{2d}$.
+
+\paragraph{Sparse autocorrelation.}
+Use the lift in Sections 3 and 4 of~\cite{main} with the actual modulus $N$ and relation bound $3$ for at most $s=k+1$ marks. The torsion order of the lifted group before taking the second quotient is at most $(3s)^s$. Indeed the order is the greatest common divisor of the nonzero maximal-rank minors of the relation matrix by Smith normal form, and each such minor is bounded by $(3s)^s$. Rank zero gives trivial torsion. After taking the second quotient, the remaining torsion embeds into $\Z/N$. For all sufficiently large lengths its order thus has only admissible prime factors, by the assumption on $b(N)$.
+
+On any group of roots of unity of such an order the inverse map is a single Frobenius power. The order of $5$ at each prime power is its order at the prime times an odd prime power factor, by reduction of units. Hence all the half-orders are odd and their least common multiple is an odd multiple of each of them. Raising $5$ to this exponent acts by $-1$ on each factor. This persists upon arbitrarily increasing these prime powers or adjoining any $3$-power roots. In particular one can solve $\xi\eta^e=\zeta_3$ in roots of unity supported on the same primes together with $3$, for any positive integer $e$ and a primitive cube root $\zeta_3$. Multiplication by $e$ on the union of these root groups is surjective, by separating its prime factors inside and outside the allowed set. The valuation argument of Section 4 of~\cite{main} now applies unchanged. It gives $h\ne0$ for every nonzero column of support at most $k$.
+
+\paragraph{Lifting a short evaluated relation.}
+Let $w$ be a primitive $N$th root in characteristic five. Its degree over $\F_{5^K}$ is $L$. For each odd prime $\ell\mid N$, the definition of $K$ gives $\ell\mid5^K-1$ and
+\[
+     \nu_\ell(5^{Kj}-1)=\nu_\ell(5^K-1)+\nu_\ell(j)
+\]
+by the binomial theorem. Taking the least simultaneous exponent gives precisely $L$. Also $w^L$ has order $g$ and is in $\F_{5^K}$. Hence evaluated terms of a Laurent polynomial over $\F_5$ in powers of $w$ must cancel separately in each class of exponents modulo $L$ whenever their total is zero.
+
+For marks $j_1,\ldots,j_s$ form the group $\Z^s$ modulo all relations of sup norm at most $B$ among the marks \emph{modulo $L$}. Project this quotient to its free part and write $u_i$ for the image of coordinate $i$. Replace the evaluated marks by
+\begin{equation}
+                           A_i=w^{j_i}Z^{u_i} .
+ \label{formal}
+\end{equation}
+Any Laurent polynomial of monomial sup norm at most $B/2$ vanishing at the evaluated marks vanishes identically after substitution of \eqref{formal}. Indeed two terms in the same class modulo $L$ have a difference of sup norm at most $B$ and therefore the same free exponent. Their entire class cancels by the preceding paragraph. In particular no choice of splitting for the torsion part is needed in this step.
+
+\paragraph{Matching and counting.}
+Take targets with no relation on one or two marks modulo $L$ of coefficient bound $H_*$. The minor argument of Lemma 5 of~\cite{main} gives independent pairs of target free directions. The two uses of elimination in Lemma 7 there have monomial degree bound $2^{2d}=B/2$. Its valuation and sign arguments work over the same algebraic closure with \eqref{formal} as the monomials. Crucially, equality of two such monomials up to inversion implies $w^{j_i}=w^{\pm j_j}$ by comparing their scalar coefficients. This recovers matching modulo $N$ even though independence was tested only modulo $L$. The second elimination again recovers the actual choices of mode roots.
+
+The number of available marks before identifying signs is at least $G_0=N/(8k^2)-4$ by Section 6 of~\cite{main}. A linear congruence in one mark modulo $L$ with nonzero integer coefficient of absolute value at most $H_*$ has at most $H_*N/L$ lifts modulo $N$. Its probability on the available set is bounded by
+\[
+       H_*N/(L G_0)\le H_*/(L/(8k^2)-4)
+\]
+whenever the latter denominator is positive. The union bound works under the modified inequality
+\[
+                L/(8k^2)-4>E^2(2H_*+1)^2 H_* .
+\]
+The unique Fourier coefficient, interpolation and matrix-element argument are unchanged. Taking $D_*$ a power of two comparable to a sufficiently small multiple of $\sqrt{\log L}$ gives the asserted rate.
+
+Finally if all primes come from a fixed finite set, $K$ has only finitely many possibilities. Thus $g$ stays bounded, so $L$ is comparable to $N$. This proves the classification.
+\end{proof}
+
+\section{Counting lengths by an elementary upper sieve}
+
+We include the counting argument to make the scale of the positive result explicit. For every power $D$ of three and every $X\ge 3$ we shall use the uniform bound
+\begin{equation}
+        \sum_{\substack{\ell\le X\ \mathrm{prime}\\ \ell\equiv1\bmod D}}
+                 \ell^{-1} \ll \frac{1+\log\log X}{D}.
+ \label{sieve}
+\end{equation}
+
+Here is a proof using the elementary quadratic upper sieve. Count $1\le n\le Y$ with $Dn+1$ prime, for $Y\ge2$. Put $z=Y^{1/5}$, and let $\mathcal D$ be the squarefree integers up to $z$ coprime to $3$. For real weights $\lambda_d$ with $\lambda_1=1$, every prime value greater than $z$ contributes one to the sum of $(\sum_{d\in\mathcal D,\ d\mid Dn+1}\lambda_d)^2$. Each simultaneous divisibility condition has one residue class modulo the least common multiple $[d,e]$. Thus the count is at most
+\[
+ z+Y\sum_{d,e\in\mathcal D}\frac{\lambda_d\lambda_e}{[d,e]}
+                       +\Big(\sum_{d\in\mathcal D}|\lambda_d|\Big)^2 .
+\]
+With $y_r=\sum_{r\mid d,\ d\in\mathcal D}\lambda_d/d$ the quadratic form is $\sum_{r\in\mathcal D}\varphi(r)y_r^2$ by expanding the gcd. Write $G=\sum_{r\in\mathcal D}1/\varphi(r)$ and choose $y_r=\mu(r)/(\varphi(r)G)$. M\"obius inversion gives $\lambda_1=1$, $|\lambda_d|\le d$ and quadratic form $1/G$. Also $G\gg\log(2Y)$ since summing $1/n$ over all positive integers with radical $r$ gives $1/\varphi(r)$ and thus $G$ dominates the harmonic sum up to $z$ over integers prime to three. The error is $O(z^4)$, proving a count $\ll Y/\log(2Y)$. Since $1/(Dn+1)\le 1/(Dn)$, partial summation gives \eqref{sieve}.
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+It suffices to take $f$ nondecreasing, by replacing it with its positive nondecreasing lower envelope at large arguments. In each dyadic band $(X/2,X]$ for $X$ a large power of two set
+\[
+   u=\log\log X,\qquad y=\min(\log u,f(X)^{1/4}).
+\]
+Write $D=3^b$ and $E=3^c$ for the least powers of three at least $u y^2$ and $y$, respectively. Use lengths $N=D E H$ with $H$ in $(X/(2D E),X/(D E)]$ having no prime factor at most $y$ and no prime factor congruent to one modulo $D$.
+
+For $W=X/(D E)$, inclusion-exclusion leaves at least
+\[
+     \frac W2\prod_{\ell\le y,\ \ell\ \mathrm{prime}}(1-1/\ell)-O(2^y)
+                 \ \gg\ W/y
+\]
+integers $H$ after the first exclusion. The product is bounded below by the telescoping product over all integers from $2$ to $\lfloor y\rfloor$. The error is negligible since $y\le\log u$. By \eqref{sieve} the second exclusion loses at most $O(Wu/D)=O(W/y^2)$. Thus at least a constant times $X/(u y^4)$ lengths remain.
+
+For these lengths $b(N)>y$ as soon as $y>5$. No prime factor of $H$ is one modulo $3^b$. The order $K$ at the radical of $N$ therefore has $\nu_3(K)\le b-1$, since each order at a prime $\ell$ divides $\ell-1$. As $K$ is even, $\nu_3(5^K-1)=1+\nu_3(K)\le b$. Consequently $L\ge E\ge y$. Both parameters tend to infinity across the chosen bands. By Theorem~\ref{class} the union gives one successful set of lengths. The count in a full dyadic band is $\gg X/(u f(X))$. For general $X$ use the last completed band and monotonicity of $f$.
+\end{proof}
+
+\section*{Verification and limits}
+The accompanying script checks cyclic isotropy on small examples and the six-site formula on fifty even lengths. It is independent of the counting proof. The positive result uses the companion manuscript, especially its mode matching and matrix-element sections. The arithmetic density upper bound concerns only the Clifford class. The lower bound makes no assertion of optimality and supplies no uniform rate in terms of the full length for arbitrarily slow $f$ beyond that implied by $L$. A formal all-sizes, full-space certificate remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{main} \emph{Strong eigenstate thermalization in a fixed translation-invariant Floquet rule}, local research draft accompanying this addendum, 20 December 2026.
+\bibitem{svw} D.-M. Schlingemann, H. Vogts and R. F. Werner, \emph{On the structure of Clifford quantum cellular automata}, \href{https://arxiv.org/abs/0804.4447}{arXiv:0804.4447}, Section 4.
+\bibitem{kr} A. Kapustin and D. Radamovich, \emph{Chaos and Thermalization in Clifford--Floquet Dynamics}, \href{https://arxiv.org/abs/2601.00511}{arXiv:2601.00511}.
+\bibitem{dir} P. G. Lejeune Dirichlet, 1837 paper on primes in arithmetic progressions, English translation \href{https://arxiv.org/abs/0808.1408}{arXiv:0808.1408}, especially Sections 10--11 on the reciprocal-sum argument.
+\end{thebibliography}
+\end{document}

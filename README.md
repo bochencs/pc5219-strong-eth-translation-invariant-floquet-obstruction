@@ -30,7 +30,11 @@ The combined output is in verification.txt. The scripts check 140 arithmetic cas
 
 Run bash build.sh to rebuild the PDF using pdfLaTeX with standard AMS, Latin Modern, color, hyperref, fancyhdr, geometry, microtype and booktabs packages, and Poppler utilities. Build metadata includes the local time, so checksums of new PDF builds may vary. To verify the delivered files before rebuilding use shasum -a 256 -c SHA256SUMS.
 
+## Arithmetic & non-Clifford supplements
+
+See [SUPPLEMENTS.md](SUPPLEMENTS.md), [output/pdf/PC5219-arithmetic.pdf](output/pdf/PC5219-arithmetic.pdf) (`arithmetic.tex`), [NONCLIFFORD.md](NONCLIFFORD.md), and `python3 -B check_density.py` (`density-verification.txt`).
+
 ## AI trajectory
 
-- Chronological sanitized trace: [trace/session_trace.jsonl](trace/session_trace.jsonl) (52 UTC events across 2 sessions)
+- Chronological sanitized trace: [trace/session_trace.jsonl](trace/session_trace.jsonl) (62 UTC events across 2 sessions)
 - Overview: [AI_TRAJECTORY.md](AI_TRAJECTORY.md)

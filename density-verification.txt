@@ -1,0 +1,15 @@
+arithmetic projection tests 1600 divisibility lower bounds 1215
+p 2 d 3 isotropic orbit None
+p 2 d 5 isotropic orbit None
+p 2 d 7 isotropic orbit [1, 0, 0, 1, 0, 1, 1]
+p 2 d 9 isotropic orbit None
+p 2 d 15 isotropic orbit [1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1]
+p 3 d 5 isotropic orbit None
+p 3 d 7 isotropic orbit None
+p 3 d 8 isotropic orbit [1, 0, 1, 1, 2, 0, 2, 2]
+p 5 d 3 isotropic orbit None
+p 5 d 4 isotropic orbit [1, 2, 4, 3]
+p 5 d 6 isotropic orbit None
+p 5 d 8 isotropic orbit [1, 0, 0, 1, 2, 1, 2, 3]
+p 7 d 3 isotropic orbit [1, 2, 4]
+six-site obstruction on 3 times twice odd lengths 50
